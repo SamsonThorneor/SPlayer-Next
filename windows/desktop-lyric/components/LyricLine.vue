@@ -27,7 +27,10 @@ const SCROLL_START_AT = 0.3;
 const END_MARGIN_MS = 2000;
 
 /** 单词进度对应的 gradient --p 位置 */
-const getWordProgress = (word: { startTime: number; endTime: number }, currentMs: number): string => {
+const getWordProgress = (
+  word: { startTime: number; endTime: number },
+  currentMs: number,
+): string => {
   const span = word.endTime - word.startTime;
   const progress =
     span <= 0
@@ -82,7 +85,7 @@ const measure = (): void => {
 };
 
 const setWordRef = (el: Element | { $el?: Element } | null, index: number): void => {
-  const target = el instanceof Element ? el : el?.$el ?? null;
+  const target = el instanceof Element ? el : (el?.$el ?? null);
   if (target instanceof HTMLSpanElement) {
     wordRefs[index] = target;
   } else {
