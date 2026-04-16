@@ -2,7 +2,7 @@ import type { Ref, ShallowRef } from "vue";
 import type { LyricLine } from "@shared/types/lyrics";
 import type { NowPlayingSnapshot } from "@shared/types/nowPlaying";
 import type { Track } from "@shared/types/player";
-import { clampLastLineEnd, pickPrimaryIndex } from "../utils";
+import { clampLastLineEnd, pickPrimaryIndex } from "@shared/utils/lyricSync";
 
 /** 同步偏差阈值 */
 const SYNC_DRIFT_THRESHOLD = 300;
